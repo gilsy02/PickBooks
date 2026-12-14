@@ -39,3 +39,7 @@
 - 저장소 공개 전환(사용자) → 아이폰 빌드 자동 실행 재개. 빌드 #5(안드로이드·아이폰), #6 성공
 - 휴대폰용 고정 다운로드: https://github.com/gilsy02/PickBooks/releases/download/latest/pickbooks.apk (사전 공개 릴리스라 /releases/latest/ 주소는 404)
 - APK 77MB(모든 CPU용 통합). 추후 --split-per-abi로 줄일 수 있음
+
+## 2026-12-14 · 출시용 서명 적용
+- 사용자가 GitHub Secrets 4개 등록(ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_PASSWORD, ANDROID_KEY_ALIAS)
+- 이후 빌드부터 업로드 키로 서명, 플레이스토어용 AAB 생성. 기존 설치본(개발용 서명)은 지우고 새로 설치해야 함
