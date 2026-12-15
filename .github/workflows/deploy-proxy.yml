@@ -27,6 +27,8 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: server/yes24-proxy
+          # ratelimits(접속 횟수 제한) 설정은 wrangler 4 이상에서만 인식된다.
+          wranglerVersion: '4'
           secrets: |
             YES24_API_KEY
         env:
