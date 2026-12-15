@@ -87,7 +87,7 @@ class Yes24Api {
       body = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {}
     if (res.statusCode == 401) throw Yes24Exception('YES24 키가 맞지 않아요. 키를 다시 확인해 주세요.');
-    if (res.statusCode == 429) throw Yes24Exception('오늘 검색 횟수를 다 썼어요. 잠시 뒤 다시 시도해 주세요.');
+    if (res.statusCode == 429) throw Yes24Exception('검색 요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.');
     if (res.statusCode == 404) return {'items': []};
     if (body == null || body['success'] != true) {
       throw Yes24Exception('검색에 실패했어요 (${res.statusCode} ${body?['errorCode'] ?? ''}).');
